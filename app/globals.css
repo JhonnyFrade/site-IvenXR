@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --default-transition-duration: var(--motion-control);
+  --default-transition-timing-function: var(--motion-ease);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-padding-block-end: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  body {
+    @apply bg-background font-sans text-base text-foreground;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a[href] {
+      @apply transition-colors;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@utility card-hover {
+  @media (prefers-reduced-motion: no-preference) {
+    @apply transition-[box-shadow,translate] duration-(--motion-panel);
+  }
+
+  &:focus-within {
+    @apply ring-primary/50;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @apply shadow-md shadow-primary/12 ring-primary/40;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:hover {
+        @apply -translate-y-0.75;
+      }
+    }
+  }
+}
+
+@layer components {
+  .page-title {
+    @apply text-balance text-4xl font-bold tracking-tight lg:text-5xl;
+  }
+
+  .section-title {
+    @apply text-balance text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+
+  .page-lead {
+    @apply text-lg/7 text-muted-foreground;
+  }
+}
+
+.site-container {
+  width: min(100% - clamp(2rem, 7vw, 5rem), 73rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  transform: translateY(-200%);
+  border-radius: var(--radius);
+  padding: 0.65rem 1rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+

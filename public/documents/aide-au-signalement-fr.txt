@@ -1,0 +1,10 @@
+IvenXR | Liste de vérification pour l’assistance
+
+Si vous rencontrez un problème dans l’application de réalité mixte ou dans le convertisseur, choisissez un canal dans la rubrique Assistance et contact du site IvenXR.
+
+Indiquez dans votre message :
+- La version de l’outil concerné.
+- Le modèle de casque si vous utilisiez l’application, ou le système d’exploitation si vous utilisiez le convertisseur.
+- Le nom et le format du fichier s’ils sont liés au problème.
+- Le message d’erreur, s’il y en a eu un.
+- Les étapes qui ont conduit au problème.

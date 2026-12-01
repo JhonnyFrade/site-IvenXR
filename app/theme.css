@@ -1,0 +1,111 @@
+:root {
+  color-scheme: only light;
+  --radius: 0.625rem;
+  --background: #f7f9fc;
+  --foreground: #17263b;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #1957bd;
+  --primary-foreground: #ffffff;
+  --secondary: #e6eefb;
+  --secondary-foreground: #214779;
+  --muted: #edf1f6;
+  --muted-foreground: #4b5d72;
+  --accent: #e2edff;
+  --accent-foreground: #17478e;
+  --destructive: #b42336;
+  --border: #d4dce7;
+  --input: #8291a5;
+  --ring: var(--primary);
+}
+
+.site-brand-light-wordmark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Tint the white letters between the symbol and the colored XR. */
+  clip-path: inset(0 30% 0 26%);
+  filter: brightness(0.08);
+}
+
+.site-footer {
+  background: var(--muted);
+}
+
+.product-hero {
+  padding-block-start: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+
+.product-hero-layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.product-hero-media {
+  width: 100%;
+  max-inline-size: 48rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.product-hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 64rem) {
+  .product-hero-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+.tutorial-container {
+  max-inline-size: 64rem;
+}
+
+.tutorial-workspace {
+  display: grid;
+  grid-template-areas: "playlist" "lesson";
+  align-items: start;
+  gap: 1rem;
+}
+
+.tutorial-playlist {
+  grid-area: playlist;
+}
+
+.tutorial-lesson {
+  grid-area: lesson;
+}
+
+.tutorial-video {
+  position: relative;
+  min-block-size: 200px;
+  aspect-ratio: 16 / 9;
+  background: black;
+}
+
+.tutorial-video img,
+.tutorial-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+@media (min-width: 64rem) {
+  .tutorial-workspace {
+    grid-template-areas: "lesson playlist";
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 15.5rem);
+    gap: 1.25rem;
+  }
+}

@@ -1,0 +1,11 @@
+IvenXR | Support checklist
+
+If you encounter a problem in the VR app or converter, choose a contact option in the Contact support section of the IvenXR website.
+
+Include the following details:
+- The version of the tool that encountered the issue.
+- Your headset model if you were using the app, or your operating system if you were using the converter.
+- The file name and format, if relevant to the issue.
+- The error message, if one appeared.
+- The steps that led to the issue.
+

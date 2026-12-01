@@ -1,0 +1,11 @@
+IvenXR | Checklist de suporte
+
+Se tiver um problema no aplicativo de VR ou no conversor, escolha um dos canais na seção Suporte e contato do site da IvenXR.
+
+Inclua na mensagem:
+- A versão da ferramenta que apresentou o erro.
+- O modelo do headset, se estava usando o aplicativo, ou o sistema operacional, se estava usando o conversor.
+- O nome e o formato do arquivo, se estiver relacionado ao problema.
+- O texto da mensagem de erro, se houver.
+- Os passos que levaram ao problema.
+

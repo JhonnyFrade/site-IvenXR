@@ -1,0 +1,10 @@
+IvenXR | Lista de comprobación para soporte
+
+Si encuentras un problema en la aplicación de realidad mixta o en el conversor, elige un canal en la sección Soporte y contacto del sitio de IvenXR.
+
+Incluye estos datos en tu mensaje:
+- La versión de la herramienta que presentó el problema.
+- El modelo del visor, si usabas la aplicación, o el sistema operativo, si usabas el conversor.
+- El nombre y el formato del archivo, si están relacionados con el problema.
+- El mensaje de error, si apareció alguno.
+- Los pasos que llevaron al problema.
