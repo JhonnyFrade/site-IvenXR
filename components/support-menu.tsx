@@ -53,13 +53,15 @@ export function SupportMenu({
             <Button
               type="button"
               size="icon-lg"
-              className="size-12 shadow-sm sm:size-14"
+              className="size-12 shadow-sm transition-none motion-safe:active:scale-100 sm:size-14"
             />
           )}
         >
           <HeadsetIcon aria-hidden="true" weight="duotone" className="size-6 sm:size-7" />
         </PopoverTrigger>
         <PopoverContent
+          positionMethod="fixed"
+          data-motion="none"
           side="top"
           align="end"
           sideOffset={12}

@@ -79,10 +79,7 @@ export const es = {
     heading: "Descarga el conversor",
     description: "Prepara el modelo 3D con el que ya trabajas para verlo en IvenXR.",
     action: "Descargar conversor",
-    versionTitle: "Elige una versión del conversor",
-    versionHelp: "Selecciona el sistema operativo de tu equipo.",
-    unavailable: "No disponible",
-    close: "Cerrar",
+    unavailable: "Descarga próximamente",
     shortcut: "Ir al conversor",
     formats: "Ver formatos compatibles",
   },
@@ -128,20 +125,23 @@ export const es = {
     formatSupport: "Consultar mi formato de archivo",
   },
   plans: {
-    heading: "Suscripciones",
-    description: "Tres planes de pago de IvenXR para presentaciones puntuales y para equipos que la usan con frecuencia.",
-    standard: {
-      description: "Para quienes presentan proyectos puntuales a escala real.",
-      benefits: ["Ver el proyecto en realidad mixta", "Comprender la escala y las proporciones del proyecto", "Presentar la propuesta de obra"],
-    },
-    pro: {
-      description: "Para profesionales que revisan y presentan proyectos con frecuencia.",
-      benefits: ["Revisar los detalles del proyecto a escala real", "Explicar las decisiones estructurales en el espacio previsto", "Presentar proyectos en reuniones con clientes"],
-    },
-    enterprise: {
-      description: "Para organizaciones que presentan proyectos en equipo.",
-      benefits: ["Presentar proyectos a equipos y socios", "Usar el modelo 3D como referencia en las revisiones", "Explicar el proyecto a los equipos técnicos y comerciales"],
-    },
+    "heading": "Suscripción única",
+    "description": "Un único plan desbloquea todas las funciones y herramientas de IvenXR.",
+    "title": "Acceso completo",
+    "intro": "Abre tus proyectos, usa todas las herramientas y organiza presentaciones.",
+    "benefits": [
+      "Todas las funciones y herramientas desbloqueadas",
+      "Importaciones ilimitadas",
+      "Abre tus propios proyectos",
+      "Presenta tus proyectos a otros usuarios",
+      "Organiza sesiones locales",
+      "Invita a suscriptores y no suscriptores"
+    ],
+    "included": "Qué incluye",
+    "sessionTitle": "1 presentador + hasta 4 invitados",
+    "sessionDescription": "Hasta 5 usuarios conectados en cada sesión local.",
+    "viewer": "Acceso como espectador",
+    "viewerDescription": "Sin suscripción, puedes participar como espectador en las sesiones de un suscriptor, pero no puedes abrir proyectos propios ni usar las herramientas, salvo durante el tutorial."
   },
   faq: {
     navLabel: "Preguntas frecuentes",
@@ -154,7 +154,7 @@ export const es = {
     groups: [
       {
         id: "converter", title: "Conversor de archivos", items: [
-          { id: "download", question: "¿Dónde descargo el conversor de IvenXR?", answer: "Pulsa Descargar conversor en la página de inicio y elige tu sistema operativo. Las versiones disponibles tienen un enlace de descarga.", link: "converter" },
+          { id: "download", question: "¿Dónde descargo el conversor de IvenXR?", answer: "Usa Descargar conversor en la página de inicio para descargar el archivo directamente. Hasta que la descarga esté disponible, el botón mostrará Descarga próximamente.", link: "converter" },
           { id: "formats", question: "¿Qué formatos de archivo son compatibles?", answer: "Consulta los formatos en la sección Compatibilidad. Allí también puedes contactar con el equipo para preguntar por un formato concreto.", link: "compatibility" },
           { id: "conversion", question: "¿Qué hago si falla la conversión?", answer: "Indica el formato del archivo, la versión del conversor y el mensaje de error. Si necesitas compartir el archivo original, usa el correo de soporte.", link: "support" },
         ],
@@ -166,7 +166,7 @@ export const es = {
           { id: "renders", question: "¿Sustituye a los renders o las maquetas físicas?", answer: "Los renders y las maquetas siguen siendo útiles para presentar un diseño. IvenXR añade un recorrido a escala real en el espacio donde se hará el proyecto.", link: "app" },
           { id: "project-types", question: "¿Qué tipos de proyectos puedo visualizar?", answer: "Puedes usar IvenXR en construcción, ingeniería industrial, arquitectura, interiores, estructuras y desarrollo de productos si tienes un modelo 3D en un formato compatible.", link: "applications" },
           { id: "demo", question: "¿La demostración se hace en el lugar de mi proyecto?", answer: "IvenXR está pensada para colocar el modelo en el espacio real donde se hará el proyecto. Indica al equipo dónde está para acordar la demostración.", link: null },
-          { id: "plans", question: "¿Qué planes ofrece la aplicación?", answer: "Hay tres planes de pago. Standard es para proyectos puntuales, Pro para un uso frecuente y Enterprise para equipos.", link: "plans" },
+          { id: "plans", question: "¿Cómo funciona la suscripción de la aplicación?", answer: "Hay un único plan de US$ 39,99 que desbloquea todas las funciones y herramientas. Los suscriptores pueden organizar sesiones locales con hasta 4 invitados, tengan o no suscripción. Sin suscripción puedes participar como espectador; solo puedes usar las herramientas durante el tutorial y no puedes abrir proyectos propios.", link: "plans" },
         ],
       },
       {

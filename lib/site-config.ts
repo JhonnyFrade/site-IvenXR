@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/site-copy";
 
-const whatsappNumber = process.env.IVENXR_WHATSAPP_NUMBER?.replace(/[\s()+.-]/g, "") ?? "";
-const supportEmail = process.env.IVENXR_SUPPORT_EMAIL?.trim();
+const whatsappNumber = "5521998816515";
+const supportEmail = "contato@grouptway.com";
 const supportPhoneLabel = process.env.IVENXR_SUPPORT_PHONE?.trim() ?? "";
 const supportPhoneNumber = supportPhoneLabel.replace(/[\s()+.-]/g, "");
 const metaStoreValue = process.env.IVENXR_META_STORE_URL?.trim();
@@ -10,26 +10,23 @@ const defaultTutorialUrl = "https://youtu.be/hDJxI3vv3SA";
 
 export const siteConfig = {
   demo: {
-    email: "contato@grouptway.com",
-    phone: { label: "(21) 97067-9109", href: "tel:+5521970679109" },
+    email: supportEmail,
+    phone: { label: "(21) 99881-6515", href: `https://wa.me/${whatsappNumber}` },
   },
   metaStoreUrl: metaStoreUrl?.protocol === "https:" ? metaStoreUrl.href : undefined,
-  downloadUrls: {
-    windows: process.env.IVENXR_DOWNLOAD_WINDOWS_URL?.trim() || process.env.IVENXR_DOWNLOAD_URL?.trim(),
-    macos: process.env.IVENXR_DOWNLOAD_MACOS_URL?.trim(),
-    linux: process.env.IVENXR_DOWNLOAD_LINUX_URL?.trim(),
-  },
+  downloadUrl: process.env.IVENXR_DOWNLOAD_URL?.trim(),
   tutorialUrls: {
     calibration: process.env.IVENXR_TUTORIAL_CALIBRATION_URL?.trim() || defaultTutorialUrl,
     project: process.env.IVENXR_TUTORIAL_PROJECT_URL?.trim() || defaultTutorialUrl,
     positioning: process.env.IVENXR_TUTORIAL_POSITIONING_URL?.trim() || defaultTutorialUrl,
     tools: process.env.IVENXR_TUTORIAL_TOOLS_URL?.trim() || defaultTutorialUrl,
   },
-  supportEmail: supportEmail ? { label: supportEmail, href: `mailto:${supportEmail}` } : undefined,
+  supportEmail: { label: supportEmail, href: `mailto:${supportEmail}` },
   supportPhone: /^[1-9]\d{6,14}$/.test(supportPhoneNumber)
     ? { label: supportPhoneLabel, href: `tel:+${supportPhoneNumber}` }
     : undefined,
-  whatsappNumber: /^[1-9]\d{6,14}$/.test(whatsappNumber) ? whatsappNumber : undefined,
+  whatsappNumber,
+  whatsappLabel: "(21) 99881-6515",
   compatibleHeadsets: [] as string[],
   supportedFormats: [] as string[],
   documents: {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useId, type ReactNode } from "react";
 import { DownloadSimpleIcon, HeadsetIcon } from "@phosphor-icons/react/ssr";
-import { ConverterDownloadTrigger } from "@/components/converter-download";
+import { ConverterDownloadButton } from "@/components/converter-download";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { sectionId, siteCopy, type Locale } from "@/lib/site-copy";
@@ -21,7 +21,7 @@ export function DownloadPanels({ locale }: { locale: Locale }) {
         heading={download.heading}
         description={download.description}
       >
-        <ConverterDownloadTrigger label={download.action} />
+        <ConverterDownloadButton locale={locale} />
         <a href={`#${sectionId(locale, "compatibility")}`} className={secondaryActionClass}>
           {download.formats}
         </a>

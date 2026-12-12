@@ -19,7 +19,7 @@ type LocalizedText<T> = T extends string ? string : {
   [Key in keyof T]: Key extends "id" | "link" ? T[Key] : LocalizedText<T[Key]>;
 };
 
-export type SiteTranslation = LocalizedText<typeof en>;
+export type SiteTranslation = LocalizedText<typeof ptBR>;
 
 export const siteCopy = { "pt-BR": ptBR, en, es, fr } satisfies Record<Locale, SiteTranslation>;
 

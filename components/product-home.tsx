@@ -1,19 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DownloadPanels } from "@/components/home/download-panels";
-import { descriptionClass, iconTile } from "@/components/home/styles";
+import { descriptionClass } from "@/components/home/styles";
 import {
-  BuildingsIcon,
   CheckIcon,
   CreditCardIcon,
-  CubeIcon,
   FileTextIcon,
   MetaLogoIcon,
   StackIcon,
+  UsersIcon,
   VirtualRealityIcon,
 } from "@phosphor-icons/react/ssr";
 import { AppCarousel } from "@/components/app-carousel";
-import { ConverterDownload, ConverterDownloadTrigger } from "@/components/converter-download";
+import { ConverterDownloadButton } from "@/components/converter-download";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -29,60 +28,52 @@ import { sitePaths } from "@/lib/site-paths";
 import { cn } from "@/lib/utils";
 import appDemoImage from "@/public/ivenxr-app-demonstracao.jpeg";
 
-const subscriptionPlans = [
-  { id: "standard", name: "Standard", Icon: CubeIcon },
-  { id: "pro", name: "Pro", Icon: StackIcon },
-  { id: "enterprise", name: "Enterprise", Icon: BuildingsIcon },
-] as const;
-
 export function ProductHome({ locale }: { locale: Locale }) {
   const copy = siteCopy[locale];
 
   return (
-    <ConverterDownload copy={copy.download} urls={siteConfig.downloadUrls}>
-      <main id="main-content" tabIndex={-1} className="scroll-mt-22 [&_[id]]:scroll-mt-22">
-        <div>
-          <Hero locale={locale} />
-          <div className="site-container pt-10 sm:pt-12 lg:pt-14">
-            <DownloadPanels locale={locale} />
-          </div>
+    <main id="main-content" tabIndex={-1} className="scroll-mt-22 [&_[id]]:scroll-mt-22">
+      <div>
+        <Hero locale={locale} />
+        <div className="site-container pt-10 sm:pt-12 lg:pt-14">
+          <DownloadPanels locale={locale} />
         </div>
+      </div>
 
-        <div className="site-container space-y-20 pt-20 pb-16 sm:space-y-24 sm:pt-24 sm:pb-20 lg:space-y-28 lg:pt-28 lg:pb-24">
-          <ProjectComparison locale={locale} />
-          <section
-            id={sectionId(locale, "features")}
-            aria-labelledby="features-heading"
-            data-scroll-reveal
-            className="grid gap-6 border-t border-border pt-8 sm:pt-10"
-          >
-            <div className="grid max-w-2xl gap-2">
-              <h2 id="features-heading" className="section-title">{copy.features.heading}</h2>
-              <p className={descriptionClass}>{copy.features.description}</p>
-            </div>
-            <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {copy.features.steps.map(({ title, description }, index) => (
-                <li key={title} className="min-w-0">
-                  <Card className="h-full">
-                    <CardHeader className="gap-3">
-                      <span aria-hidden="true" className="font-mono text-xs tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
-                      <CardTitle as="h3">{title}</CardTitle>
-                      <CardDescription>{description}</CardDescription>
-                    </CardHeader>
-                  </Card>
-                </li>
-              ))}
-            </ol>
-            <AppCarousel copy={copy.features} />
-          </section>
-          <ProjectApplications locale={locale} />
-          <CompatibilitySection locale={locale} />
-          <Subscriptions locale={locale} />
-          <LandingFaq locale={locale} />
-          <DemoSection locale={locale} />
-        </div>
-      </main>
-    </ConverterDownload>
+      <div className="site-container space-y-20 pt-20 pb-16 sm:space-y-24 sm:pt-24 sm:pb-20 lg:space-y-28 lg:pt-28 lg:pb-24">
+        <ProjectComparison locale={locale} />
+        <section
+          id={sectionId(locale, "features")}
+          aria-labelledby="features-heading"
+          data-scroll-reveal
+          className="grid gap-6 border-t border-border pt-8 sm:pt-10"
+        >
+          <div className="grid max-w-2xl gap-2">
+            <h2 id="features-heading" className="section-title">{copy.features.heading}</h2>
+            <p className={descriptionClass}>{copy.features.description}</p>
+          </div>
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {copy.features.steps.map(({ title, description }, index) => (
+              <li key={title} className="min-w-0">
+                <Card className="h-full">
+                  <CardHeader className="gap-3">
+                    <span aria-hidden="true" className="font-mono text-xs tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                    <CardTitle as="h3">{title}</CardTitle>
+                    <CardDescription>{description}</CardDescription>
+                  </CardHeader>
+                </Card>
+              </li>
+            ))}
+          </ol>
+          <AppCarousel copy={copy.features} />
+        </section>
+        <ProjectApplications locale={locale} />
+        <CompatibilitySection locale={locale} />
+        <Subscriptions locale={locale} />
+        <LandingFaq locale={locale} />
+        <DemoSection locale={locale} />
+      </div>
+    </main>
   );
 }
 
@@ -258,35 +249,39 @@ function Subscriptions({ locale }: { locale: Locale }) {
         <p className={descriptionClass}>{plans.description}</p>
       </div>
 
-      <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
-        {subscriptionPlans.map(({ id, name, Icon }) => (
-          <li key={id} className="min-w-0">
-            <Card className={cn("card-hover h-full", id === "pro" && "ring-primary/40")}>
-              <CardHeader className="gap-4">
-                <span className={cn(iconTile, id === "pro" && "border-primary bg-primary text-primary-foreground")}>
-                  <Icon aria-hidden="true" className="size-5" weight="duotone" />
+      <Card className="gap-0 py-0 ring-primary/30">
+        <div className="grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <CardHeader className="gap-4 bg-primary/5 p-6 sm:p-8 lg:border-r lg:border-primary/10">
+            <CardTitle as="h3" className="w-fit rounded-full border border-primary/20 bg-background px-3 py-1 text-primary">{plans.title}</CardTitle>
+            <p className="text-4xl font-semibold tracking-tight sm:text-5xl"><span className="mr-2 text-xl font-medium text-muted-foreground">US$</span>39,99</p>
+            <CardDescription className="max-w-sm">{plans.intro}</CardDescription>
+            <div className="mt-2 flex items-start gap-3 rounded-lg border border-primary/15 bg-background p-4">
+              <UsersIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+              <div className="grid gap-1">
+                <p className="font-medium">{plans.sessionTitle}</p>
+                <p className="text-sm text-muted-foreground">{plans.sessionDescription}</p>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="p-6 sm:p-8">
+            <h4 className="mb-5 font-medium">{plans.included}</h4>
+            <ul className="grid gap-4">
+            {plans.benefits.map((benefit) => (
+              <li key={benefit} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground">
+                <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+                  <CheckIcon className="size-3" weight="bold" />
                 </span>
-                <div className="grid gap-1.5">
-                  <CardTitle as="h3">{name}</CardTitle>
-                  <CardDescription>{plans[id].description}</CardDescription>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <ul className="grid gap-3 border-t border-border pt-4.5">
-                  {plans[id].benefits.map((benefit) => (
-                    <li key={benefit} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground">
-                      <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center bg-muted text-foreground">
-                        <CheckIcon className="size-3" weight="bold" />
-                      </span>
-                      <span>{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          </li>
-        ))}
-      </ul>
+                <span>{benefit}</span>
+              </li>
+            ))}
+            </ul>
+          </CardContent>
+        </div>
+        <div className="grid gap-2 border-t border-border bg-muted/30 p-6 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-8">
+          <h4 className="font-medium">{plans.viewer}</h4>
+          <p className="text-sm leading-relaxed text-muted-foreground">{plans.viewerDescription}</p>
+        </div>
+      </Card>
     </section>
   );
 }
@@ -309,7 +304,7 @@ function MetaStoreLink({ locale }: { locale: Locale }) {
 }
 
 function Hero({ locale }: { locale: Locale }) {
-  const { hero, download, navigation, documents } = siteCopy[locale];
+  const { hero, navigation, documents } = siteCopy[locale];
   const shortcuts = [
     { href: `#${sectionId(locale, "compatibility")}`, label: navigation.compatibility, Icon: StackIcon },
     { href: `#${sectionId(locale, "plans")}`, label: navigation.plans, Icon: CreditCardIcon },
@@ -328,7 +323,7 @@ function Hero({ locale }: { locale: Locale }) {
           <h1 id="hero-heading" className="page-title max-w-[18ch]">{hero.title}</h1>
           <p className="page-lead mt-4 max-w-[46ch]">{hero.description}</p>
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
-            <ConverterDownloadTrigger label={download.action} variant="outline" />
+            <ConverterDownloadButton locale={locale} variant="outline" />
             <MetaStoreLink locale={locale} />
           </div>
           <nav aria-label={hero.shortcutsLabel} className="mt-3">

@@ -88,10 +88,7 @@ export const ptBR = {
     heading: "Baixe o conversor",
     description: "Prepare o modelo 3D que você já usa para a visualização na IvenXR.",
     action: "Baixar conversor",
-    versionTitle: "Escolha a versão do conversor",
-    versionHelp: "Selecione o sistema do seu computador.",
-    unavailable: "Indisponível",
-    close: "Fechar",
+    unavailable: "Download em breve",
     shortcut: "Ir para o conversor",
     formats: "Ver formatos compatíveis",
   },
@@ -159,32 +156,23 @@ export const ptBR = {
     formatSupport: "Consultar meu formato",
   },
   plans: {
-    heading: "Assinaturas",
-    description: "Três planos pagos para usar a IvenXR, de apresentações pontuais à rotina de equipes.",
-    standard: {
-      description: "Para quem apresenta projetos pontuais em escala real.",
-      benefits: [
-        "Visualizar o projeto em realidade mista",
-        "Entender volumes e proporções do projeto",
-        "Apresentar a proposta da obra",
-      ],
-    },
-    pro: {
-      description: "Para profissionais que revisam e apresentam projetos com frequência.",
-      benefits: [
-        "Revisar detalhes do projeto em escala real",
-        "Explicar soluções estruturais no espaço previsto",
-        "Apresentar projetos a clientes em reuniões",
-      ],
-    },
-    enterprise: {
-      description: "Para organizações que apresentam projetos em equipe.",
-      benefits: [
-        "Apresentar projetos a equipes e parceiros",
-        "Usar o modelo 3D como referência nas revisões",
-        "Explicar a obra a áreas técnicas e comerciais",
-      ],
-    },
+    "heading": "Assinatura única",
+    "description": "Um único plano desbloqueia todos os recursos e ferramentas da IvenXR.",
+    "title": "Plano completo",
+    "intro": "Abra seus projetos, use todas as ferramentas e hospede apresentações.",
+    "benefits": [
+      "Todos os recursos e ferramentas desbloqueados",
+      "Importações ilimitadas",
+      "Abra seus próprios projetos",
+      "Apresente seus projetos a outros usuários",
+      "Hospede sessões locais",
+      "Convide assinantes e não assinantes"
+    ],
+    "included": "O que está incluído",
+    "sessionTitle": "1 apresentador + até 4 convidados",
+    "sessionDescription": "Até 5 usuários conectados em cada sessão local.",
+    "viewer": "Acesso como espectador",
+    "viewerDescription": "Sem assinatura, você pode participar como espectador das sessões de um assinante, mas não pode abrir projetos próprios nem usar as ferramentas, exceto durante o tutorial."
   },
   faq: {
     navLabel: "FAQ",
@@ -202,7 +190,7 @@ export const ptBR = {
           {
             id: "download",
             question: "Onde baixo o conversor da IvenXR?",
-            answer: "Use o botão Baixar conversor na página inicial e selecione o sistema do seu computador. As versões disponíveis já têm um link para download.",
+            answer: "Use o botão Baixar conversor na página inicial para baixar o arquivo diretamente. Enquanto o download não estiver disponível, o botão exibirá Download em breve.",
             link: "converter",
           },
           {
@@ -255,8 +243,8 @@ export const ptBR = {
           },
           {
             id: "plans",
-            question: "Quais são os planos do aplicativo?",
-            answer: "O aplicativo tem três planos pagos. Standard é voltado a projetos pontuais, Pro ao uso frequente e Enterprise às equipes.",
+            question: "Como funciona a assinatura do aplicativo?",
+            answer: "Há um único plano de US$ 39,99 que libera todos os recursos e ferramentas. Assinantes podem hospedar sessões locais com até 4 convidados, assinantes ou não. Sem assinatura, é possível participar como espectador; ferramentas ficam disponíveis apenas durante o tutorial e não é possível abrir projetos próprios.",
             link: "plans",
           },
         ],

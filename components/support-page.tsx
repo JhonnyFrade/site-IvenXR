@@ -16,7 +16,7 @@ export function SupportPage({ locale }: { locale: Locale }) {
   const channels = [
     { label: supportEmail?.label, href: supportEmail?.href, Icon: EnvelopeSimpleIcon },
     { label: supportPhone?.label, href: supportPhone?.href, Icon: PhoneIcon },
-    { label: "WhatsApp", href: whatsapp, Icon: WhatsappLogoIcon, external: true },
+    { label: `WhatsApp: ${siteConfig.whatsappLabel}`, href: whatsapp, Icon: WhatsappLogoIcon, external: true },
   ].filter(channel => channel.href);
   if (!channels.length) {
     const email = siteConfig.demo.email;

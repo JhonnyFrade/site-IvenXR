@@ -88,10 +88,7 @@ export const en = {
     heading: "Download the converter",
     description: "Prepare the 3D model you already use for viewing in IvenXR.",
     action: "Download converter",
-    versionTitle: "Choose a converter version",
-    versionHelp: "Select your computer’s operating system.",
-    unavailable: "Unavailable",
-    close: "Close",
+    unavailable: "Download coming soon",
     shortcut: "Go to the converter",
     formats: "See supported formats",
   },
@@ -159,32 +156,23 @@ export const en = {
     formatSupport: "Ask about my file format",
   },
   plans: {
-    heading: "Subscriptions",
-    description: "Three paid IvenXR plans for occasional presentations and ongoing team use.",
-    standard: {
-      description: "For people who present occasional projects at full scale.",
-      benefits: [
-        "View the project in mixed reality",
-        "Understand a project’s scale and proportions",
-        "Present the proposed design",
-      ],
-    },
-    pro: {
-      description: "For professionals who review and present projects regularly.",
-      benefits: [
-        "Review project details at full scale",
-        "Explain structural design choices in the intended space",
-        "Present projects in client meetings",
-      ],
-    },
-    enterprise: {
-      description: "For organizations that present projects as a team.",
-      benefits: [
-        "Present projects to teams and partners",
-        "Use the 3D model as a shared reference in reviews",
-        "Explain projects to technical and commercial teams",
-      ],
-    },
+    "heading": "One subscription",
+    "description": "One plan unlocks every IvenXR feature and tool.",
+    "title": "Full access",
+    "intro": "Open your projects, use every tool and host presentations.",
+    "benefits": [
+      "All features and tools unlocked",
+      "Unlimited imports",
+      "Open your own projects",
+      "Present your projects to other users",
+      "Host local sessions",
+      "Invite subscribers and non-subscribers"
+    ],
+    "included": "What is included",
+    "sessionTitle": "1 presenter + up to 4 guests",
+    "sessionDescription": "Up to 5 connected users in each local session.",
+    "viewer": "Spectator access",
+    "viewerDescription": "Without a subscription, you can join a subscriber’s session as a spectator, but cannot open your own projects or use tools except during the tutorial."
   },
   faq: {
     navLabel: "FAQ",
@@ -202,7 +190,7 @@ export const en = {
           {
             id: "download",
             question: "Where can I download the IvenXR converter?",
-            answer: "Select Download converter on the home page and choose your computer’s operating system. Available versions have a download link.",
+            answer: "Use Download converter on the home page to download the file directly. Until the download is available, the button will show Download coming soon.",
             link: "converter",
           },
           {
@@ -255,8 +243,8 @@ export const en = {
           },
           {
             id: "plans",
-            question: "Which plans are available for the app?",
-            answer: "The app has three paid plans. Standard is for occasional projects, Pro is for regular use, and Enterprise is for teams.",
+            question: "How does the app subscription work?",
+            answer: "One plan costs US$ 39.99 and unlocks every feature and tool. Subscribers can host local sessions with up to 4 guests, with or without subscriptions. Without a subscription, you can join as a spectator, use tools only during the tutorial and cannot open your own projects.",
             link: "plans",
           },
         ],

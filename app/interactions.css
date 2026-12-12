@@ -5,12 +5,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is([data-slot="dialog-content"], [data-slot="popover-content"]) {
+  :is([data-slot="dialog-content"], [data-slot="popover-content"]):not([data-motion="none"]) {
     transition: opacity var(--motion-panel) var(--motion-ease),
       scale var(--motion-panel) var(--motion-ease);
   }
 
-  :is([data-slot="dialog-content"], [data-slot="popover-content"]):is([data-starting-style], [data-ending-style]) {
+  :is([data-slot="dialog-content"], [data-slot="popover-content"]):not([data-motion="none"]):is([data-starting-style], [data-ending-style]) {
     opacity: 0;
     scale: 0.98;
   }

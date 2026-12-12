@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Idioma e conteúdo
+
+O português brasileiro (pt-BR) é o idioma primário e a fonte de todo o conteúdo do site. Crie e revise os textos em `lib/localized-copy/pt-br.ts` primeiro; derive dele as traduções e a estrutura de conteúdo dos outros idiomas. Preserve os arquivos em UTF-8 e confira a acentuação após alterações.
